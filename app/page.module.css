@@ -167,3 +167,9 @@
   font-size: 12px;
   text-align: center;
 }
+
+.version {
+  margin-top: 8px;
+  font-size: 10px;
+  opacity: 0.6;
+}

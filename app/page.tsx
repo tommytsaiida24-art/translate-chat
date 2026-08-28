@@ -84,6 +84,7 @@ export default function Home() {
 
       <footer className={styles.footer}>
         <p>聊天記錄不會保存，關閉即刪除 🔒</p>
+        <p className={styles.version}>v0.01</p>
       </footer>
     </div>
   );

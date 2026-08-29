@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import styles from './page.module.css';
 
 export default function Home() {
@@ -97,8 +98,9 @@ export default function Home() {
       </div>
 
       <footer className={styles.footer}>
+        <Link href="/help" className={styles.helpLink}>📖 使用說明</Link>
         <p>聊天記錄不會保存，關閉即刪除 🔒</p>
-        <p className={styles.version}>v0.04</p>
+        <p className={styles.version}>v0.05</p>
       </footer>
     </div>
   );

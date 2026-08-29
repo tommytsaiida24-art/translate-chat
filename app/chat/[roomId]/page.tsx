@@ -130,6 +130,7 @@ export default function ChatPage() {
           <span className={styles.roomId}>👤 {myName}</span>
         </div>
         <div className={styles.headerRight}>
+          <a href="/help" className={styles.helpLink}>📖</a>
           <span className={styles.myLang}>
             {languageNames[myLang]}
           </span>

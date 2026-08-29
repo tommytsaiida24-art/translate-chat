@@ -145,7 +145,7 @@ export default function ChatPage() {
 
         {messages.map((msg) => {
           const isMe = msg.uid === user?.uid;
-          const showTranslated = showTranslate[msg.id];
+          const showTranslated = showTranslate[msg.id] ?? true;
 
           return (
             <div
@@ -167,7 +167,7 @@ export default function ChatPage() {
                     className={styles.translateToggle}
                     onClick={() => toggleTranslate(msg.id)}
                   >
-                    {showTranslated ? '🙈 隱藏翻譯' : '🌏 查看翻譯'}
+                    {showTranslated ? '🌏 翻譯中' : '🙈 原文'}
                   </button>
                 )}
 

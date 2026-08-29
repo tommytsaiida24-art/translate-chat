@@ -8,6 +8,7 @@ export default function Home() {
   const router = useRouter();
   const [roomId, setRoomId] = useState('');
   const [myLang, setMyLang] = useState<'zh' | 'id'>('zh');
+  const [myName, setMyName] = useState('');
 
   // 生成隨機房間 ID
   const generateRoomId = () => {
@@ -21,12 +22,12 @@ export default function Home() {
 
   const handleCreateRoom = () => {
     const newRoomId = generateRoomId();
-    router.push(`/chat/${newRoomId}?lang=${myLang}`);
+    router.push(`/chat/${newRoomId}?lang=${myLang}&name=${encodeURIComponent(myName.trim() || '匿名')}`);
   };
 
   const handleJoinRoom = () => {
     if (roomId.trim()) {
-      router.push(`/chat/${roomId.trim()}?lang=${myLang}`);
+      router.push(`/chat/${roomId.trim()}?lang=${myLang}&name=${encodeURIComponent(myName.trim() || '匿名')}`);
     }
   };
 
@@ -53,6 +54,19 @@ export default function Home() {
               🇮🇩 Bahasa Indonesia
             </button>
           </div>
+        </div>
+
+        {/* 名字設定 */}
+        <div className={styles.langSection}>
+          <label className={styles.label}>你的名字（可選）：</label>
+          <input
+            type="text"
+            placeholder="匿名"
+            value={myName}
+            onChange={(e) => setMyName(e.target.value)}
+            className={styles.input}
+            maxLength={20}
+          />
         </div>
 
         {/* 建立房間 */}
@@ -84,7 +98,7 @@ export default function Home() {
 
       <footer className={styles.footer}>
         <p>聊天記錄不會保存，關閉即刪除 🔒</p>
-        <p className={styles.version}>v0.02</p>
+        <p className={styles.version}>v0.03</p>
       </footer>
     </div>
   );

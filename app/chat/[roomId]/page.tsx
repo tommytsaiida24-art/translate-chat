@@ -23,6 +23,7 @@ export default function ChatPage() {
   const searchParams = useSearchParams();
   const roomId = params.roomId as string;
   const myLang = (searchParams.get('lang') as Language) || 'zh';
+  const myName = searchParams.get('name') || '匿名';
 
   const [user, setUser] = useState<{ uid: string; displayName: string } | null>(null);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -36,10 +37,9 @@ export default function ChatPage() {
   // 匿名登入
   useEffect(() => {
     loginAnonymously().then((firebaseUser) => {
-      const displayName = `用戶_${firebaseUser.uid.slice(0, 4).toUpperCase()}`;
-      setUser({ uid: firebaseUser.uid, displayName });
+      setUser({ uid: firebaseUser.uid, displayName: myName });
     }).catch(console.error);
-  }, []);
+  }, [myName]);
 
   // 監聽訊息
   useEffect(() => {
@@ -107,7 +107,8 @@ export default function ChatPage() {
 
   // 複製房間連結
   const copyRoomLink = () => {
-    const link = `${window.location.origin}/chat/${roomId}?lang=${myLang === 'zh' ? 'id' : 'zh'}`;
+    const partnerLang = myLang === 'zh' ? 'id' : 'zh';
+    const link = `${window.location.origin}/chat/${roomId}?lang=${partnerLang}&name=${encodeURIComponent(myName)}`;
     navigator.clipboard.writeText(link);
     alert('已複製連結！分享給你的朋友吧～');
   };
@@ -122,11 +123,11 @@ export default function ChatPage() {
       {/* Header */}
       <header className={styles.header}>
         <div className={styles.headerLeft}>
-          <span className={styles.roomId}>房間：{roomId}</span>
+          <span className={styles.roomId}>👤 {myName}</span>
         </div>
         <div className={styles.headerRight}>
           <span className={styles.myLang}>
-            我的語言：{languageNames[myLang]}
+            {languageNames[myLang]}
           </span>
           <button className={styles.shareBtn} onClick={copyRoomLink}>
             分享 📎

@@ -34,10 +34,14 @@ export default function ChatPage() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const roomRef = useRef(ref(database, `rooms/${roomId}/messages`));
 
-  // 匿名登入
+  // 匿名登入 + 產生 session userId（區分同一瀏覽器的不同用戶）
   useEffect(() => {
+    // 每次進房間產生新的 session userId
+    const sessionUserId = `user_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    sessionStorage.setItem('sessionUserId', sessionUserId);
+
     loginAnonymously().then((firebaseUser) => {
-      setUser({ uid: firebaseUser.uid, displayName: myName });
+      setUser({ uid: sessionUserId, displayName: myName });
     }).catch(console.error);
   }, [myName]);
 
